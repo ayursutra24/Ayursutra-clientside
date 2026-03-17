@@ -1,13 +1,11 @@
-
-
 import React, { useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
-import ModernHeader from '../components/ui/Header'
-import Button from '../components/ui/Button'
+import { assets } from '../assets/assets'
 import SpecialityMenu from '../components/SpecialityMenu'
 import TopDoctors from '../components/TopDoctors'
+import Button from '../components/ui/Button'
+import ModernHeader from '../components/ui/Header'
 import { AppContext } from '../context/AppContext'
-import { assets } from '../assets/assets'
 
 const Home = () => {
   const { token, userData, setUserData, setToken } = useContext(AppContext);
@@ -30,7 +28,7 @@ const Home = () => {
       />
 
       <main className="relative">
-        {/* --- 1. HERO SECTION (VIDEO REPLACEMENT) --- */}
+        {/* --- 1. HERO SECTION (IMAGE VISIBILITY RESTORED) --- */}
         <section className="relative h-[90vh] flex items-center overflow-hidden">
           <div className="absolute inset-0 z-0">
             <div className="absolute top-0 right-0 w-2/3 h-full bg-[#E5E0DA] clip-path-hero animate-pulse-slow"></div>
@@ -61,19 +59,13 @@ const Home = () => {
             </div>
             
             <div className="relative hidden lg:block">
-              {/* VIDEO CONTAINER - Replaced Image here */}
+              {/* IMAGE CONTAINER - Restored visibility here */}
               <div className="relative z-20 translate-x-10 animate-float">
-                <video 
-                  className="w-[420px] h-[580px] object-cover rounded-[3rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] border-[10px] border-white"
-                  autoPlay 
-                  loop 
-                  muted 
-                  playsInline
-                >
-                  {/* You can replace this URL with your local video file path later */}
-                  <source src="https://assets.mixkit.co/videos/preview/mixkit-herbal-tea-preparation-with-dried-flowers-40034-large.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
+                <img 
+                  src={assets.header_img} 
+                  className="w-[420px] h-[580px] object-cover rounded-[3rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] border-[10px] border-white" 
+                  alt="AyurSutra Hero" 
+                />
               </div>
             </div>
           </div>
